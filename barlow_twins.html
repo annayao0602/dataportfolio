@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barlow Twins | Anna Yao</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="top-nav">
+            <div class="nav-links left-links">
+                <a href="data_design.html">projects</a>
+                <a href="resume.pdf" target="_blank">resume</a>
+            </div>
+            <h1 class="logo-name">
+                <a href="index.html">Anna Yao</a>
+            </h1>            
+            <div class="nav-links right-links">
+                <a href="https://www.linkedin.com/in/anna-yao-6a4943259/" target="_blank">linkedin</a>
+                <a href="#" id="theme-toggle">dark mode</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="project-detail">
+        
+        <h2 class="detail-title">Barlow Twins Reproduction on Rivanna</h2>
+
+        <div class="carousel">
+            <button class="carousel-btn prev" aria-label="Previous image">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            
+            <div class="carousel-track-container">
+                <ul class="carousel-track">
+                    <li class="carousel-slide current-slide" data-caption="Cross-correlation matrix C converging toward the identity over 1000 epochs of training">
+                        <img src="images/barlow_twins.png" alt="Cross-correlation matrix heatmaps at epochs 1, 50, 400 and 1000 converging toward the identity">
+                    </li>
+                    <li class="carousel-slide" data-caption="Training convergence: total loss, the invariance and redundancy terms, and the LARS learning-rate schedule">
+                        <img src="images/barlow_convergence.png" alt="Barlow Twins loss vs epoch, the two loss terms, and the LARS learning rate schedule">
+                    </li>
+                    <li class="carousel-slide" data-caption="Barlow Twins vs. SimCLR under identical conditions: kNN accuracy and relative loss during pretraining">
+                        <img src="images/barlow_vs_simclr.png" alt="kNN accuracy and relative loss for Barlow Twins vs SimCLR over 1000 epochs">
+                    </li>
+                    <li class="carousel-slide" data-caption="Loss ablation (paper Table 5): full loss vs. invariance-only vs. redundancy-only">
+                        <img src="images/barlow_ablation.png" alt="Loss ablation comparing full loss, invariance-only and redundancy-only over 300 epochs">
+                    </li>
+                </ul>
+            </div>
+
+            <button class="carousel-btn next" aria-label="Next image">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+
+            <div class="carousel-caption">
+                <p id="caption-text">Cross-correlation matrix C converging toward the identity over 1000 epochs of training</p>
+            </div>
+        </div>
+
+        <div class="detail-content">
+            <p class="detail-date">December 2026</p>
+            
+            <div class="detail-description">
+                <p>A group project with Elaine Liu, Maya Uwaydat and Trevor Xu to examine a machine learning paper and reproduce its results. We chose <em>Barlow Twins: Self-Supervised Learning via Redundancy Reduction</em> (Zbontar et al., ICML 2021). Barlow Twins learns image representations without labels by feeding two augmented views of each image through the same network and pushing the cross-correlation matrix of their embeddings toward the identity: the diagonal makes the two views agree, and the off-diagonal terms decorrelate the dimensions so the representation can't collapse.</p>
+                <p>I wrote the code reproduction myself and ran it on UVA's Rivanna HPC cluster through Slurm jobs. The paper's main run took about 124 hours on 32 V100 GPUs, so I first ran the official code unmodified as a smoke test, then reproduced the method at CIFAR-10 scale with a ResNet-18 on a single A100, importing the loss, LARS optimizer, learning-rate schedule and augmentations directly from the official repository. A single script submits the whole experiment grid to Slurm with job dependencies: pretraining, linear evaluation, 1% and 10% label fine-tuning, a SimCLR baseline, random-init and supervised bounds, and the paper's loss ablations.</p>
+                <p>After 1000 epochs, Barlow Twins reached 87.8% top-1 linear-probe accuracy on CIFAR-10, ahead of SimCLR trained under identical conditions (85.5%). The ablations matched the paper's finding: the invariance term alone reached 70.3%, and the redundancy term alone only 26.2%.</p>
+                <p>Read our final group report <a href="barlow_twins_report.pdf" target="_blank">here</a>, and find the complete project <a href="https://github.com/annayao0602/BarlowTwinsReproduction" target="_blank">here</a>.</p>
+            
+                <p> Tools/ Skills: Python, PyTorch, Self-Supervised Learning, HPC (Rivanna), Slurm </p>
+            </div>
+            
+        </div>
+
+    <div class="back-link-container">
+        <a href="data_design.html" class="back-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            <span>back to projects</span>
+        </a>
+    </div>
+
+    </main>
+
+    <footer>
+        <p><em>for inquiries: annayao0602@gmail.com</em></p>
+    </footer>
+
+       <script src="script.js"></script>
+
+</body>
+</html>
